@@ -1,27 +1,74 @@
+# Workout Tracker Mini App
 
-## Hey there! 👋
-Welcome to my GitHub profile where I showcase my favorite pet-projects - all open-sourced for you to explore and use!
+A mobile-first workout tracker that works as a web app and inside Telegram Mini App.
 
-A little about me:
+## Features
 
-- 🌐 I have around 7+ years of experience in Frontend, with a focus on React.js/Vue.js
-- 📱 Experienced in mobile development with Cordova, ReactNative, and Flutter
-- 📖 I am constantly improving my skills and love sharing knowledge with others - I also have experience mentoring others
+- Telegram WebApp auto-login / username fallback
+- JSON program import with exercise technique descriptions
+- Workout logging (weight + reps per set)
+- Superset grouping
+- Technique cards (setup, execution, cue, common mistakes)
 
-Thanks for stopping by! 😃
+## Stack
 
-### About my recent pet-projects:
-Please keep in mind that these projects are still a work in progress, so some parts may not be completed or may require refactoring.
+- **Frontend**: React + Vite + Tailwind CSS
+- **Backend**: Supabase (Postgres + Edge Functions)
+- **Deploy**: Vercel
 
-🔍 [Simple Convert](https://github.com/AndreyRaih/simple-currency-converter-app): A plain currency converter app built as part of a test task for the [Simple](https://simple.life/) hiring process. Powered by: Vue3, Naive-ui, PWA.
+## Setup
 
-🍲 [Cili Meals App](https://github.com/AndreyRaih/cili-meals-app): A camera app that offers recipes based on captured products in a photo. Powered by: ReactNative, Google Vision AI.
+```bash
+npm install
+cp .env.example .env  # Fill in your Supabase credentials
+npm run dev
+```
 
-🧘 [AumApp](https://github.com/AndreyRaih/aum-app-build): A yoga app for building personal yoga-feed, tracking progress, and providing analytics to users. Powered by: Flutter, custom ML models (Firebase ecosystem).
+## Environment Variables
 
-🤖 [Boto](https://github.com/AndreyRaih/boto-app-frontend): A web app for creating and managing Telegram bots. Powered by: Vue3, Naive-ui.
+| Variable | Description |
+|----------|-------------|
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon/public key |
 
+## Supabase Setup
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=andreyraih&layout=compact)](https://github.com/anuraghazra/github-readme-stats)
+1. Create a new Supabase project
+2. Run the migration: `supabase/migrations/001_init.sql`
+3. Deploy the Edge Function: `supabase functions deploy import-program`
 
-[![Support Ukraine Badge](https://bit.ly/support-ukraine-now)](https://github.com/support-ukraine/support-ukraine)
+## Demo Mode
+
+The app works without Supabase using localStorage as a fallback — just leave the env vars empty.
+
+## JSON Import Format
+
+See the spec for full details. Example:
+
+```json
+{
+  "title": "Full Body A/B/C",
+  "description": "Chest + abs emphasis",
+  "days": [
+    {
+      "day_code": "A",
+      "title": "Chest + Squat",
+      "exercises": [
+        {
+          "name": "Bench Press",
+          "sets": 5,
+          "rep_min": 5,
+          "rep_max": 6,
+          "rest_sec": 120,
+          "technique": {
+            "setup": "Retract scapula, chest up",
+            "execution": "Lower slowly, pause, press up",
+            "cue": "Press with chest",
+            "mistakes": ["Bouncing off chest"]
+          }
+        }
+      ]
+    }
+  ]
+}
+```
